@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharon Vincy Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a developer's portfolio for recruiters
+   IDEA a phone home screen: each shipped app is an icon you can open
+   PICTURE a large phone holding the app icons, beside the intro
+   COLOUR white, black ink, one mint field #b8f5d0
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: mint band with intro left, phone right; phone: intro, phone, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#555,#a8a8a8);--mint:light-dark(#b8f5d0,#123b28);--mintInk:light-dark(#0b0b0b,#b8f5d0);--line:light-dark(#e4e4e4,#262626);--card:light-dark(#ffffff,#141414)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--mint);color:var(--mintInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+h1{font:700 clamp(40px,5.4vw,60px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.role{font:500 20px/1.3 "Space Grotesk",Inter,sans-serif;margin:0 0 20px}
+.lead{font-size:17px;max-width:56ch;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:16px;margin:0 0 28px;max-width:520px}
+.facts b{display:block;font:700 36px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.facts span{font-size:14px}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--mintInk);color:var(--mint);border-color:var(--mintInk)}
+.btn:hover{opacity:.85}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/18.5;background:#0b0b0b;border-radius:44px;padding:12px;box-shadow:0 0 0 1px #00000022}
+.screen{height:100%;border-radius:34px;background:linear-gradient(165deg,#1d2b24,#0f1613);padding:46px 18px 18px;display:flex;flex-direction:column;position:relative}
+.screen::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000}
+.status{position:absolute;top:14px;left:26px;right:26px;display:flex;justify-content:space-between;color:#fff;font:600 12px Inter}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.ic{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font:700 20px "Space Grotesk",sans-serif;color:#0b0b0b}
+.app small{font-size:11px;line-height:1.2;text-align:center;opacity:.92}
+.dock{margin-top:auto;background:#ffffff1f;border-radius:24px;padding:10px;display:flex;justify-content:space-around}
+.dock i{width:44px;height:44px;border-radius:12px;background:#ffffff2e;display:block}
+h2{font:700 clamp(28px,3.4vw,38px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.card .ic{width:52px;height:52px;font-size:19px}
+.card h3{font:700 19px/1.25 "Space Grotesk",sans-serif;margin:2px 0 2px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.card p.d{margin:0 0 12px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--mint);color:var(--mintInk);text-decoration:none;white-space:nowrap}
+.links a:hover{opacity:.85}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:1px solid var(--line);padding-top:28px}
+.skills h3{font:700 16px "Space Grotesk",sans-serif;margin:0 0 6px}
+.skills p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.phone{width:min(260px,80%)}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>A. Sharon Vincy</h1>
+      <p class="role">Senior Flutter Developer · Abu Dhabi, UAE</p>
+      <p class="lead">I build and ship production mobile apps for Android and iOS, from Figma and API contracts to live store releases. For the last 3 years I have worked on Baraka Citizen, a multi-service super app used by citizens in Abu Dhabi.</p>
+      <div class="facts">
+        <div><b>10 yrs</b><span>mobile development</span></div>
+        <div><b>10+</b><span>apps shipped</span></div>
+        <div><b>3</b><span>countries of clients</span></div>
+      </div>
+      <div class="contact">
+        <a class="btn solid" href="mailto:sharoncatch17@gmail.com">sharoncatch17@gmail.com</a>
+        <a class="btn" href="tel:+971504852587">+971 50 485 2587</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="App icons">
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>5G</span></div>
+        <div class="grid" id="home"></div>
+        <div class="dock"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <h2>Live apps</h2>
+      <p class="sub">Apps I built or helped build, all live on Google Play or the App Store.</p>
+      <div class="apps" id="apps"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap skills">
+      <div><h3>Mobile</h3><p>Flutter, Dart, Android, iOS, Java</p></div>
+      <div><h3>Architecture</h3><p>Bloc, Clean Architecture, modular mini-app packages, dependency injection</p></div>
+      <div><h3>Quality</h3><p>Unit, bloc and widget tests; tuned for low-end Android devices</p></div>
+      <div><h3>Delivery</h3><p>REST APIs, Firebase, localisation, Play Store and App Store releases</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>A. Sharon Vincy · Senior Flutter Developer</span>
+    <span>sharoncatch17@gmail.com · +971 50 485 2587</span>
+  </div>
+</footer>
+
+<script>
+{
+const A=[
+ {n:"Baraka Citizen",s:"BC",c:"#b8f5d0",m:"Oxinus Holdings · UAE · Flutter",d:"Multi-service super app with wallet, payments, events and marketplace services. I own features end to end and built the Prostheses Marketplace mini-app.",l:[["Google Play","https://play.google.com/store/apps/details?id=io.oxinus.barakacitizen"],["App Store","https://apps.apple.com/ae/app/baraka-citizen/id6751099217"]]},
+ {n:"Baraka Agent",s:"BA",c:"#9fe3c0",m:"Oxinus Holdings · UAE · Flutter",d:"Social wallet for Uzbekistan's citizens, authorised by the National Agency of Social Protection. Users access government benefits, request official documents and apply for the Baraka Card.",l:[["Google Play","https://play.google.com/store/apps/details?id=io.oxinus.barakaagent"]]},
+ {n:"Emirates Scholar",s:"ES",c:"#ffd9a8",m:"Gogo Pharma (IHC) · UAE · Flutter",d:"App for research scholars, built directly with the client from requirements to store release.",l:[["Google Play","https://play.google.com/store/apps/details?id=ae.emiratesscholar.app"]]},
+ {n:"TimeTick",s:"TT",c:"#c9d8ff",m:"Canada · Flutter",d:"Device management and automatic attendance tracking with reports, as separate crew and admin apps.",l:[["Crew app","https://play.google.com/store/apps/details?id=io.stratosfy.timetick.crew"],["Admin app","https://play.google.com/store/apps/details?id=io.stratosfy.timetick.admin"]]},
+ {n:"Smart Bus",s:"SB",c:"#ffe98a",m:"India · Android and iOS",d:"Real-time school bus tracking for parents and school management.",l:[["Parent app","https://play.google.com/store/apps/details?id=com.smartbusapp.sba_user"],["Admin app","https://play.google.com/store/apps/details?id=com.smartbusapp.sba_admin"],["App Store","https://apps.apple.com/in/app/smart-bus-app/id1439318559"]]},
+ {n:"Liberty Home Textiles",s:"LH",c:"#f6c4d6",m:"India · Android and iOS",d:"Shopping app for a textile retailer.",l:[["Google Play","https://play.google.com/store/apps/details?id=com.bmtechnovations.liberty_towels"],["App Store","https://apps.apple.com/in/app/liberty-home-textiles/id1558636580"]]},
+ {n:"ARM Enterprises",s:"AE",c:"#d9cbff",m:"India · iOS",d:"Shopping app for a textile retailer.",l:[["App Store","https://apps.apple.com/in/app/arm-enterprises/id1577537094"]]},
+ {n:"Jewellery Online Rental",s:"JR",c:"#ffcfb8",m:"India · Android",d:"Rental app for a jewellery retailer, used by customers and the retailer.",l:[["Google Play","https://play.google.com/store/apps/details?id=com.bmtechnovations.adisri_fashions"]]}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+document.getElementById("home").innerHTML=A.slice(0,9).map(a=>`<a class="app" href="${esc(a.l[0][1])}"><span class="ic" style="background:${a.c}">${esc(a.s)}</span><small>${esc(a.n)}</small></a>`).join("");
+document.getElementById("apps").innerHTML=A.map(a=>`<article class="card"><span class="ic" style="background:${a.c}">${esc(a.s)}</span><div><h3>${esc(a.n)}</h3><p class="meta">${esc(a.m)}</p><p class="d">${esc(a.d)}</p><div class="links">${a.l.map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join("")}</div></div></article>`).join("");
+}
+</script>
+
+</html>
